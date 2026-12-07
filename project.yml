@@ -1,0 +1,28 @@
+# XcodeGen spec — `brew install xcodegen && xcodegen generate`
+# (Or create an iOS App project by hand; see README "Manual setup".)
+name: ScultaPOC
+options:
+  bundleIdPrefix: dev.example
+  deploymentTarget:
+    iOS: "16.4"
+targets:
+  ScultaPOC:
+    type: application
+    platform: iOS
+    sources:
+      - path: ScultaPOC
+        excludes:
+          - Web
+      # Folder reference: keeps Web/ (and Web/sculta/lib, Web/sculta/wasm) intact in the bundle.
+      - path: ScultaPOC/Web
+        type: folder
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        PRODUCT_BUNDLE_IDENTIFIER: dev.example.ScultaPOC
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Sculta POC
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
